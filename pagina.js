@@ -85,7 +85,7 @@
     if(!im){im=D.createElement('img');im.alt='';im.width=800;im.height=1000;quien.appendChild(im)}
     im.style.visibility='hidden';portal.classList.remove('sale','llamando');void portal.offsetWidth;if(!quieto)portal.classList.add('llamando');
     function listo(){setTimeout(function(){im.style.visibility='';ensena(v)},quieto?0:Math.max(0,700-(Date.now()-t0)))}
-    im.srcset=v.a.srcset;im.sizes='(max-width:30rem) 70vw, 22rem';im.src=v.a.src;
+    im.srcset=v.a.srcset;im.sizes='(max-width:52rem) 68vw, 22rem';im.src=v.a.src;
     if(im.decode)im.decode().then(listo,listo);else listo();
   }
   if(llamar){llamar.addEventListener('click',llama);portal.addEventListener('click',llama);}
