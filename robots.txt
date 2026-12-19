@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://unstableanimals.com/sitemap.xml
