@@ -50,9 +50,10 @@
   $$('video').forEach(function(v){
     cartel.observe(v);cine.observe(v);
     if(quieto){v.controls=true;return}
-    var b=D.createElement('button');b.type='button';
+    var VECES=3,vez=1,antes=0,fin=false,b=D.createElement('button');b.type='button';v.loop=true;
     function como(m){b.className='pausa'+(m?' '+m:'');b.setAttribute('aria-label',m==='fin'?DATOS.repetir:m==='parado'?DATOS.seguir:DATOS.parar)}como('');
-    v.addEventListener('play',function(){como('')});v.addEventListener('ended',function(){como('fin')});
+    v.addEventListener('timeupdate',function(){if(v.currentTime<antes-1&&++vez>=VECES)v.loop=false;antes=v.currentTime});
+    v.addEventListener('play',function(){if(fin){fin=false;vez=1;antes=0;v.loop=true}como('')});v.addEventListener('ended',function(){fin=true;como('fin')});
     b.addEventListener('click',function(){if(v.paused||v.ended){delete v.dataset.parado;v.play().catch(function(){})}else{v.dataset.parado='1';v.pause();como('parado')}});
     v.parentNode.appendChild(b);
   });
