@@ -20,15 +20,12 @@
     if(A[1]<.05)h=hb;else if(B[1]<.05)h=ha;else{var d=((hb-ha+540)%360)-180;h=ha+d*t;if(Math.abs(d)>60)C*=1-.5*Math.sin(Math.PI*t)}
     return 'oklch('+(A[0]+(B[0]-A[0])*t).toFixed(4)+' '+C.toFixed(4)+' '+((h+360)%360).toFixed(1)+')';
   }
-  var partes=$$('.parte'),reloj=$('.reloj span'),logo=$('#logo'),isla=$('#otra-isla .foto'),cae=$('.v-cae'),dicho=$('.dicho'),rincon=$('#despierta'),capas=$('.capas'),pedido=false;
+  var partes=$$('.parte'),logo=$('#logo'),isla=$('#otra-isla .foto'),cae=$('.v-cae'),dicho=$('.dicho'),rincon=$('#despierta'),capas=$('.capas'),pedido=false;
   function pinta(){
     pedido=false;
     var alto=innerHeight,y=scrollY+alto*.5,i=0,n=partes.length;
     while(i<n-1&&partes[i+1].offsetTop<=y)i++;
-    var a=partes[i],b=partes[i+1],f=b?entre((y-a.offsetTop)/(b.offsetTop-a.offsetTop),0,1):Math.min(1,(y-a.offsetTop)/Math.max(1,a.offsetHeight-alto*.5));
-    if(i===0)f=entre(scrollY/Math.max(1,b.offsetTop-alto*.5),0,1);  
-    var m=Math.round(+a.dataset.min+((b?+b.dataset.min:1439)-a.dataset.min)*f);
-    reloj.textContent=Math.floor(m/60)+':'+('0'+m%60).slice(-2);
+    var a=partes[i],b=partes[i+1];
     var ca=a.dataset.cielo,cb=b?b.dataset.cielo:ca,tr=!OSCUROS[ca]===!OSCUROS[cb]?.33:.14,t=b?entre((y-(b.offsetTop-alto*tr))/(alto*tr),0,1):0;
     D.body.style.setProperty('--fondo',t<=0||ca===cb?CIELO[ca]:mezcla(ca,cb,t));
     var manda=!OSCUROS[ca]===!OSCUROS[cb]?(t>.5?cb:ca):((LCH[ca][0]+(LCH[cb][0]-LCH[ca][0])*t<.55)===!!OSCUROS[ca]?ca:cb);
